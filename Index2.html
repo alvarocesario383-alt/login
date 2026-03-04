@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lamp Login</title>
+
+<style>
+:root{
+  --bg-dark:#121417;
+  --bg-light:#1c1f24;
+  --gold:#f1c24b;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background:var(--bg-dark);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:0.6s;
+  overflow:hidden;
+}
+
+.container{
+  display:flex;
+  align-items:center;
+  gap:80px;
+}
+
+/* LAMP */
+.lamp{
+  position:relative;
+  width:120px;
+  height:220px;
+}
+
+.lamp-head{
+  width:120px;
+  height:60px;
+  background:#eee;
+  border-radius:60px 60px 20px 20px;
+  position:absolute;
+  top:0;
+  left:0;
+  transition:0.5s;
+}
+
+.lamp-stand{
+  width:12px;
+  height:120px;
+  background:#ccc;
+  position:absolute;
+  top:60px;
+  left:54px;
+}
+
+.lamp-base{
+  width:80px;
+  height:15px;
+  background:#ccc;
+  border-radius:10px;
+  position:absolute;
+  bottom:0;
+  left:20px;
+}
+
+/* Glow */
+.glow{
+  position:absolute;
+  top:30px;
+  left:50%;
+  transform:translateX(-50%);
+  width:300px;
+  height:300px;
+  background:radial-gradient(circle, rgba(241,194,75,0.6) 0%, rgba(241,194,75,0.2) 40%, transparent 70%);
+  opacity:0;
+  transition:0.6s;
+}
+
+/* Pull string */
+.string{
+  position:absolute;
+  top:60px;
+  left:58px;
+  width:2px;
+  height:50px;
+  background:#aaa;
+}
+
+.switch{
+  width:12px;
+  height:12px;
+  background:var(--gold);
+  border-radius:50%;
+  position:absolute;
+  bottom:-6px;
+  left:-5px;
+  cursor:pointer;
+}
+
+/* LOGIN BOX */
+.login-box{
+  width:320px;
+  padding:30px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:0.6s;
+}
+
+.login-box h2{
+  color:#fff;
+  margin-bottom:20px;
+  text-align:center;
+}
+
+.input-group{
+  margin-bottom:15px;
+}
+
+.input-group input{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  background:#222;
+  color:#fff;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(45deg,#f1c24b,#d4a017);
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ACTIVE STATE */
+body.on{
+  background:var(--bg-light);
+}
+
+body.on .glow{
+  opacity:1;
+}
+
+body.on .lamp-head{
+  box-shadow:0 0 40px var(--gold);
+}
+
+body.on .login-box{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LAMP -->
+  <div class="lamp">
+    <div class="glow"></div>
+    <div class="lamp-head"></div>
+    <div class="lamp-stand"></div>
+    <div class="lamp-base"></div>
+    <div class="string">
+      <div class="switch" onclick="toggleLamp()"></div>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="login-box">
+    <h2>Welcome</h2>
+    <div class="input-group">
+      <input type="text" placeholder="Username">
+    </div>
+    <div class="input-group">
+      <input type="password" placeholder="Password">
+    </div>
+    <button>Sign In</button>
+  </div>
+
+</div>
+
+<script>
+function toggleLamp(){
+  document.body.classList.toggle("on");
+}
+</script>
+
+</body>
+</html>
